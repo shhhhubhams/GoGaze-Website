@@ -555,6 +555,8 @@ body{margin:0;background:#0D0D0B}
   .gg .next .st{display:block;margin-top:3px;font-family:var(--body);font-size:14px;letter-spacing:0;text-transform:none;color:var(--muted-d)}
   .gg .next .chip.y .st{color:var(--taxi);opacity:.85}
 }
+/* laptops: the headline also sizes to the window height, so the intro and button always show on the first screen */
+@media (min-width:861px){.gg .hero h1{font-size:clamp(60px,min(13vw,calc(37svh - 122px)),212px)}}
 </style>
 </head>
 <body>
