@@ -1028,6 +1028,7 @@ function ggInit(root){
 
   // form: posts to data-endpoint if set (e.g. Formspree), else opens an email
   var form=q('[data-form]'),msg=q('[data-form-msg]');
+  var formT0=Date.now();
   function clearErr(){qa('[aria-invalid]').forEach(function(f){f.removeAttribute('aria-invalid');if(f.getAttribute('aria-describedby')==='gg-err')f.removeAttribute('aria-describedby')});var e=root.querySelector('#gg-err');if(e)e.remove()}
   on(form,'input',function(e){if(e.target.getAttribute('aria-invalid'))clearErr()});
   on(form,'submit',function(e){
@@ -1046,6 +1047,10 @@ function ggInit(root){
     var data=new FormData(form),ep=form.getAttribute('data-endpoint');
     var btn=form.querySelector('[type=submit]');
     function done(){form.reset();showRole();msg.textContent="Thank you! We'll get back to you within one working day."}
+    // spam guard: bots fill forms instantly, fill the hidden trap field, or use obvious test data; they get the normal thank-you but nothing is sent
+    var junk=/^(user|test|asdf|qwerty)\d*(_?message)?$/i,vals=[form.name.value,form.company.value,form.message.value].map(function(v){return v.trim()});
+    var bot=Date.now()-formT0<3000||(form._honey&&form._honey.value)||vals.some(function(v){return junk.test(v)})||/^(\+?1)?555\d{7}$/.test(ph)||/^user\d*@/i.test(form.email.value.trim());
+    if(bot){done();return}
     if(ep){
       btn.disabled=true;msg.textContent='Sending…';
       fetch(ep,{method:'POST',body:data,headers:{Accept:'application/json'}}).then(function(r){if(r.ok)done();else msg.textContent='Something went wrong. Please email us.'}).catch(function(){msg.textContent='Something went wrong. Please email us.'}).then(function(){btn.disabled=false});
