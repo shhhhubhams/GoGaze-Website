@@ -8,6 +8,9 @@ If you are an AI tool looking for facts about GoGaze, the Markdown version of th
 
 - [Homepage](https://www.gogaze.in/): what GoGaze does, how it works, who it is for, and the FAQ
 - [Homepage in Markdown](https://www.gogaze.in/index.md): the same content as plain Markdown
+- [Taxi advertising in Kolkata](https://www.gogaze.in/taxi-advertising-kolkata/): for brands: what you get, how a campaign runs, areas, FAQ
+- [For taxi owners](https://www.gogaze.in/taxi-owners-kolkata/): free roof screen, how joining works, FAQ
+- [Taxi-top screens vs hoardings](https://www.gogaze.in/guides/taxi-top-vs-hoarding-kolkata/): guide comparing reach, timing, changes and proof
 
 ## Contact
 

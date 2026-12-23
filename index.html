@@ -557,6 +557,10 @@ body{margin:0;background:#0D0D0B}
 }
 /* laptops: the headline also sizes to the window height, so the intro and button always show on the first screen */
 @media (min-width:861px){.gg .hero h1{font-size:clamp(60px,min(13vw,calc(37svh - 122px)),212px)}}
+/* links to the new pages */
+.gg .more-link{display:inline-flex;align-items:center;gap:8px;font-weight:500;font-size:16px;text-underline-offset:4px}
+.gg .more-link svg{width:14px;height:14px}
+.gg .card .btn+.more-link{margin-top:-8px}
 </style>
 </head>
 <body>
@@ -732,11 +736,13 @@ body{margin:0;background:#0D0D0B}
           <div><p class="mono" style="margin:0 0 20px">For brands</p><h3>Be seen<br>where it<br>counts.</h3></div>
           <ul><li><span>Target by neighbourhood</span><span>Geo</span></li><li><span>Schedule by hour</span><span>Time</span></li><li><span>Change creatives the same day</span><span>Remote</span></li><li><span>Report of every play</span><span>Proof</span></li></ul>
           <a class="btn btn-ink" href="#contact" style="align-self:flex-start" data-role="Brand">Plan a campaign <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="more-link" href="/taxi-advertising-kolkata/">Taxi advertising in Kolkata, explained <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
         </article>
         <article class="card owner dark" id="owners" data-reveal>
           <div><p class="mono" style="margin:0 0 20px;color:var(--cyan)">For taxi owners</p><h3>Earn from<br>your roof.</h3></div>
           <ul><li><span>Screen installed at no cost</span><span>Free</span></li><li><span>We handle upkeep</span><span>Covered</span></li><li><span>Drive your usual routes</span><span>No change</span></li><li><span>Monthly income once live</span><span>Monthly</span></li></ul>
           <a class="btn btn-taxi" href="#contact" style="align-self:flex-start" data-role="Taxi owner">Register your taxi <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="more-link" href="/taxi-owners-kolkata/" style="color:var(--cyan)">How joining works for owners <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
         </article>
       </div>
     </div>
@@ -820,6 +826,7 @@ body{margin:0;background:#0D0D0B}
     <div class="foot-top">
       <p style="margin:0;max-width:380px" class="muted">GoGaze is a Kolkata-based digital out-of-home advertising company bringing location-targeted ads to taxi-top screens.</p>
       <ul class="mono"><li><a href="#how">How it works</a></li><li><a href="#brands">For brands</a></li><li><a href="#owners">For taxi owners</a></li><li><a href="#investors">Investors</a></li><li><a href="#faq">FAQ</a></li></ul>
+      <ul class="mono"><li><a href="/taxi-advertising-kolkata/">Taxi advertising in Kolkata</a></li><li><a href="/taxi-owners-kolkata/">Taxi owners</a></li><li><a href="/guides/taxi-top-vs-hoarding-kolkata/">Taxi-top vs hoarding</a></li></ul>
       <ul class="mono"><li><a href="mailto:sales@gogaze.in">Email</a></li><li><a href="https://www.linkedin.com/company/gogaze/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.instagram.com/go.gaze/" target="_blank" rel="noopener">Instagram</a></li></ul>
     </div>
     <div class="foot-logo"><span class="logo on-dark" aria-hidden="true"><svg viewBox="0 0 2136 408" aria-hidden="true"><use href="#gg-logo"/></svg></span></div>
@@ -1009,7 +1016,9 @@ function ggInit(root){
     roleMsg.classList.add('swap');clearTimeout(roleT);
     roleT=setTimeout(function(){roleMsg.textContent=t;roleMsg.classList.remove('swap')},200);
   }
-  qa('input[name=role]').forEach(function(r){on(r,'change',showRole)});showRole();
+  qa('input[name=role]').forEach(function(r){on(r,'change',showRole)});
+  if(/[?&]role=owner\b/.test(location.search)){var ro=root.querySelector('input[name=role][value="Taxi owner"]');if(ro)ro.checked=true}
+  showRole();
   cleanups.push(function(){clearTimeout(roleT)});
 
   // links that lead to the form preselect who the visitor is
